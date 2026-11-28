@@ -5,7 +5,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/pykevlar?color=111827&label=PyPI)](https://pypi.org/project/pykevlar/)
 [![Python 3.12–3.14](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14-1f2937)](https://pykevlar.com)
 [![Build Speed](https://img.shields.io/badge/Onefile_Build-0.72s_(28.8x_faster)-059669)](https://pykevlar.com/pyarmor-alternative)
-[![MCP Server](https://img.shields.io/badge/MCP-pykevlar--mcp-4f46e5)](https://pykevlar.com/agents)
+[![MCP Server](https://glama.ai/mcp/servers/pykevlar/pykevlar/badges/score.svg)](https://glama.ai/mcp/servers/pykevlar/pykevlar)
 
 **PyKevlar** is a native **Rust compiler + CPython 3.12–3.14 `_PyObject_Vectorcall` C runtime vault** that compiles Python applications into standalone single-file executables **28.8× faster than PyInstaller** while sealing proprietary source code, trading strategies, and AI agent prompts against `pyinstxtractor`, `PyLingual`, `pycdc`, and LLM-assisted Ghidra decompilation (`GhidraMCP`).
 
