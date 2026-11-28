@@ -1,0 +1,6 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["pykevlar"],
+  "name": "pykevlar-mcp",
+  "description": "Audit Python repositories for pyinstxtractor/PyLingual decompiler & prompt-leak exposure in 50ms and compile standalone ChaCha20-armored Mach-O/ELF/PE binaries."
+}

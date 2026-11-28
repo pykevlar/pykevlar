@@ -1,0 +1,12 @@
+PyKevlar Software Distribution License
+Copyright (c) 2026 PyKevlar Labs (https://pykevlar.com). All rights reserved.
+
+Permission is hereby granted, free of charge, to install, redistribute, and use the
+`pykevlar` CLI launcher package and its Basic (`--no-armor`) standalone Python bundler,
+`bench`, `hdinfo`, `cache`, and `verify` commands for personal and commercial software builds.
+
+Anti-reverse-engineering, bytecode encryption, native C transpilation (`--enable-bcc`),
+Anti-LLM stealth (`--anti-llm`), and customer runtime key generation require an active
+PyKevlar Pro or Team subscription from https://pykevlar.com.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

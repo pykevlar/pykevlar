@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.pykevlar/pykevlar",
+  "description": "Audit Python repos for pyinstxtractor/PyLingual decompiler leaks in 50ms and compile hardened Mach-O/ELF binaries.",
+  "repository": {
+    "url": "https://github.com/pykevlar/pykevlar",
+    "source": "github"
+  },
+  "version": "2.0.3",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "pykevlar",
+      "version": "2.0.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "uvx",
+      "packageArguments": []
+    }
+  ]
+}

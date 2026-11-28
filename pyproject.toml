@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pykevlar"
+version = "2.0.3"
+description = "28.8x faster Python obfuscator, Anti-LLM/anti-decompiler shield (stops pyinstxtractor, PyLingual, pycdc, GhidraMCP & Frida), MCP server for Claude Code/Cursor, hardware licenser, and single-binary compiler."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-PyKevlar"
+license-files = ["LICENSE"]
+authors = [
+  { name = "PyKevlar Labs", email = "licenses@pykevlar.com" }
+]
+keywords = [
+  "python-obfuscator",
+  "pyarmor",
+  "pyarmor-alternative",
+  "pyinstaller",
+  "nuitka",
+  "cython",
+  "anti-reverse-engineering",
+  "anti-decompiler",
+  "pyinstxtractor",
+  "pylingual",
+  "bytecode-encryption",
+  "hardware-licensing",
+  "standalone-binary",
+  "code-protection",
+  "anti-debugging",
+  "mcp",
+  "mcp-server",
+  "claude-code"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS :: MacOS X",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: C",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Rust",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Compilers",
+  "Topic :: System :: Software Distribution"
+]
+
+[project.urls]
+Homepage = "https://pykevlar.com/"
+Repository = "https://github.com/pykevlar/pykevlar"
+"Bug Tracker" = "https://github.com/pykevlar/pykevlar/issues"
+"Free Exposure Scanner" = "https://pykevlar.com/scanner"
+Documentation = "https://pykevlar.com/docs"
+"PyArmor vs PyKevlar" = "https://pykevlar.com/pyarmor-alternative"
+"Anti-RE Threat Matrix" = "https://pykevlar.com/security"
+"Claude Code & MCP Server" = "https://pykevlar.com/agents"
+"License Portal" = "https://pykevlar.com/portal"
+"Engineering Blog" = "https://pykevlar.com/blog"
+
+[project.scripts]
+pykevlar = "pykevlar._cli:main"
+pykevlar-mcp = "pykevlar.mcp_server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pykevlar = ["bin/*"]

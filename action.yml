@@ -1,0 +1,51 @@
+name: 'PyKevlar Python Binary Compiler & Obfuscator'
+author: 'PyKevlar Labs'
+description: 'Compile, obfuscate, and seal Python 3.12-3.14 apps into standalone Mach-O / ELF / PE executables in ~1s with zero runtime overhead.'
+branding:
+  icon: 'shield'
+  color: 'gray-dark'
+inputs:
+  entry:
+    description: 'Entrypoint Python script (e.g., src/main.py). Omit to run exposure audit only.'
+    required: false
+    default: ''
+  protect:
+    description: 'Package or directory to seal with ChaCha20 Vectorcall Vault + RFT (requires PYKEVLAR_LICENSE).'
+    required: false
+    default: ''
+  args:
+    description: 'Additional pykevlar CLI flags (e.g., "--enable-bcc --mix-str --anti-llm -F -O dist").'
+    required: false
+    default: '-F -O dist'
+  audit-dir:
+    description: 'Directory to scan with free `pykevlar audit` before building.'
+    required: false
+    default: '.'
+  version:
+    description: 'PyKevlar package version on PyPI (default: latest).'
+    required: false
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - name: Install PyKevlar CLI
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.version }}" ]; then
+          python3 -m pip install --upgrade "pykevlar==${{ inputs.version }}"
+        else
+          python3 -m pip install --upgrade pykevlar
+        fi
+    - name: Run Python Bytecode & Prompt Exposure Audit
+      shell: bash
+      run: |
+        pykevlar audit "${{ inputs.audit-dir }}"
+    - name: Build Standalone Binary
+      if: ${{ inputs.entry != '' }}
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.protect }}" ]; then
+          pykevlar build "${{ inputs.entry }}" --protect "${{ inputs.protect }}" ${{ inputs.args }}
+        else
+          pykevlar build "${{ inputs.entry }}" --no-armor ${{ inputs.args }}
+        fi
