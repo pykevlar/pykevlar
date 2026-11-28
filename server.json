@@ -1,7 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.pykevlar/pykevlar",
-  "description": "Audit Python repos for pyinstxtractor/PyLingual decompiler leaks in 50ms and compile hardened Mach-O/ELF binaries.",
+  "title": "PyKevlar Python Binary Compiler & Exposure Auditor",
+  "description": "Audit Python code for decompiler leaks in 50ms and compile ChaCha20-armored standalone binaries.",
+  "websiteUrl": "https://pykevlar.com",
   "repository": {
     "url": "https://github.com/pykevlar/pykevlar",
     "source": "github"
@@ -15,8 +17,7 @@
       "transport": {
         "type": "stdio"
       },
-      "runtimeHint": "uvx",
-      "packageArguments": []
+      "runtimeHint": "uvx"
     }
   ]
 }
