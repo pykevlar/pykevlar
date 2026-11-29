@@ -14,7 +14,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-VERSION = "2.0.4"
+VERSION = "2.0.5"
 RELEASE_BASE = os.environ.get("PYKEVLAR_RELEASE_CDN", "https://releases.pykevlar.com/latest")
 PAID_SUBCOMMANDS = {"build", "gen", "key", "frontend"}
 
@@ -89,18 +89,20 @@ def get_binary_path() -> Path:
 def _print_paid_upgrade_banner() -> None:
     sys.stderr.write(
         "\n"
-        "  Unlock Full Source-Code & Anti-LLM Protection (25% off Year 1 w/ LAUNCH25):\n"
-        "  ---------------------------------------------------------------------------\n"
-        "  * Pro  ($29.25/yr · 3 build devices) : https://pykevlar.com/buy/pro?src=cli_gate\n"
-        "  * Team ($59.25/yr · 25 + CI/Docker)  : https://pykevlar.com/buy/team?src=cli_gate\n"
-        "  * Open checkout in browser           : pykevlar upgrade pro\n"
-        "  * Free plain bundler ($0, no armor)  : add `--no-armor` to `pykevlar build`\n"
-        "  (Instant offline Ed25519 key · 14-day compatibility money-back guarantee)\n\n"
+        "  Unlock Full Source-Code & Anti-LLM Protection (25% off w/ LAUNCH25):\n"
+        "  --------------------------------------------------------------------\n"
+        "  * Starter Monthly ($6.75 Mo 1 · $9/mo, 1 dev) : https://pykevlar.com/buy/monthly?src=cli_gate\n"
+        "  * Pro Annual      ($29.25/yr  · 3 devices)    : https://pykevlar.com/buy/pro?src=cli_gate\n"
+        "  * Team + CI       ($59.25/yr  · 25 + Docker)  : https://pykevlar.com/buy/team?src=cli_gate\n"
+        "  * Open checkout in browser                    : pykevlar upgrade monthly\n"
+        "  * Free plain bundler ($0, no armor)           : add `--no-armor` to `pykevlar build`\n"
+        "  (Instant offline Ed25519 key · Cancel anytime · 14-day refund guarantee)\n\n"
     )
 
 
 def _run_upgrade_cmd(rest: list[str]) -> int:
-    tier = "team" if (rest and rest[0].lower() == "team") else "pro"
+    arg = rest[0].lower() if rest else "monthly"
+    tier = "team" if arg == "team" else ("pro" if arg in ("pro", "annual", "year") else "monthly")
     url = f"https://pykevlar.com/buy/{tier}?src=cli_upgrade"
     print(f"\nPyKevlar {tier.capitalize()} Checkout (25% off Year 1 w/ LAUNCH25 auto-applied):")
     print(f"  -> {url}\n")

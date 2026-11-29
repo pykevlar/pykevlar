@@ -185,5 +185,6 @@ def run_cli_audit(args: list[str]) -> int:
     print(f"     $ {rep['free_bundle_command']}")
     print(f"\n  2. Seal All {rep['python_files']} Modules Against Decompilers & LLMs ({rep['recommended_tier']}):")
     print(f"     $ {rep['recommended_command']}")
-    print(f"\n  Unlock Anti-Reverse-Engineering instantly -> {rep['upgrade_url']}\n")
+    print(f"\n  Unlock Anti-Reverse-Engineering instantly -> {rep['upgrade_url']}")
+    print("  Or try 1 Month Starter ($6.75 Month 1 w/ LAUNCH25, cancel anytime) -> https://pykevlar.com/buy/monthly?src=cli_audit\n")
     return 0
