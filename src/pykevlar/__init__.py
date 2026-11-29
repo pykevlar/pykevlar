@@ -2,5 +2,5 @@
 
 from ._cli import get_binary_path, main
 
-__version__ = "2.0.3"
+__version__ = "2.0.4"
 __all__ = ["__version__", "get_binary_path", "main"]

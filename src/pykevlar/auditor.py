@@ -109,7 +109,13 @@ def scan_repository(target: Path) -> dict:
     fw_flags = " ".join(dict.fromkeys(v[1] for v in detected_frameworks.values() if not v[1].startswith("--mix")))
     entry = entry_candidate or (str(py_files[0].relative_to(root)) if py_files else "main.py")
 
-    recommended_tier = "Team ($79/yr)" if (has_dockerfile or len(py_files) > 50) else "Pro ($39/yr)"
+    is_team = has_dockerfile or len(py_files) > 50
+    recommended_tier = (
+        "Team ($59.25/yr w/ LAUNCH25 · reg $79)" if is_team else "Pro ($29.25/yr w/ LAUNCH25 · reg $39)"
+    )
+    upgrade_url = (
+        "https://pykevlar.com/buy/team?src=cli_audit" if is_team else "https://pykevlar.com/buy/pro?src=cli_audit"
+    )
     recommended_cmd = (
         f"pykevlar build {entry} {protect_flags} --mix-str --enable-bcc --anti-llm --outer {fw_flags} -F -O dist"
     )
@@ -134,7 +140,7 @@ def scan_repository(target: Path) -> dict:
         "recommended_tier": recommended_tier,
         "recommended_command": recommended_cmd,
         "free_bundle_command": f"pykevlar build {entry} --no-armor -F -O dist",
-        "upgrade_url": "https://pykevlar.com/#pricing",
+        "upgrade_url": upgrade_url,
     }
 
 

@@ -144,8 +144,9 @@ def _handle_tool_call(name: str, arguments: dict) -> tuple[bool, str]:
         res = _call_cli(cmd)
         if res["exit_code"] != 0 and ("subscription" in res["stderr"].lower() or "license" in res["stderr"].lower()):
             res["upgrade_instructions"] = (
-                "Anti-reverse-engineering requires an active PyKevlar Pro ($39/yr) or Team ($79/yr) license. "
-                "Purchase instantly at https://pykevlar.com/#pricing and run `pykevlar register <PKA1_CODE>`."
+                "Anti-reverse-engineering requires an active PyKevlar Pro ($29.25/yr w/ LAUNCH25) or Team ($59.25/yr w/ LAUNCH25) license. "
+                "1-click Stripe Checkout: https://pykevlar.com/buy/pro?src=mcp (or https://pykevlar.com/buy/team?src=mcp for CI/Docker), "
+                "then run `pykevlar register <PKA1_CODE>`."
             )
         return res["exit_code"] != 0, json.dumps(res, indent=2)
 

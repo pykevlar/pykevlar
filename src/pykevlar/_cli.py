@@ -7,13 +7,16 @@ import io
 import os
 import platform
 import stat
+import subprocess
 import sys
 import tarfile
 import urllib.request
+import webbrowser
 from pathlib import Path
 
-VERSION = "2.0.2"
+VERSION = "2.0.4"
 RELEASE_BASE = os.environ.get("PYKEVLAR_RELEASE_CDN", "https://releases.pykevlar.com/latest")
+PAID_SUBCOMMANDS = {"build", "gen", "key", "frontend"}
 
 
 def _detect_target_triple() -> str:
@@ -83,6 +86,48 @@ def get_binary_path() -> Path:
     return _download_verified_binary()
 
 
+def _print_paid_upgrade_banner() -> None:
+    sys.stderr.write(
+        "\n"
+        "  Unlock Full Source-Code & Anti-LLM Protection (25% off Year 1 w/ LAUNCH25):\n"
+        "  ---------------------------------------------------------------------------\n"
+        "  * Pro  ($29.25/yr · 3 build devices) : https://pykevlar.com/buy/pro?src=cli_gate\n"
+        "  * Team ($59.25/yr · 25 + CI/Docker)  : https://pykevlar.com/buy/team?src=cli_gate\n"
+        "  * Open checkout in browser           : pykevlar upgrade pro\n"
+        "  * Free plain bundler ($0, no armor)  : add `--no-armor` to `pykevlar build`\n"
+        "  (Instant offline Ed25519 key · 14-day compatibility money-back guarantee)\n\n"
+    )
+
+
+def _run_upgrade_cmd(rest: list[str]) -> int:
+    tier = "team" if (rest and rest[0].lower() == "team") else "pro"
+    url = f"https://pykevlar.com/buy/{tier}?src=cli_upgrade"
+    print(f"\nPyKevlar {tier.capitalize()} Checkout (25% off Year 1 w/ LAUNCH25 auto-applied):")
+    print(f"  -> {url}\n")
+    print("After checkout, activate your workstation in one command:")
+    print('  $ pykevlar register "PKA1-..."\n')
+    try:
+        if sys.platform == "darwin" or os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
+            webbrowser.open(url)
+    except Exception:
+        pass
+    return 0
+
+
+def _has_local_license() -> bool:
+    if os.environ.get("PYKEVLAR_LICENSE", "").strip():
+        return True
+    home = Path.home()
+    for candidate in (
+        home / ".pykevlar" / "license.lic",
+        home / ".config" / "pykevlar" / "license.lic",
+        Path.cwd() / "pykevlar.lic",
+    ):
+        if candidate.is_file():
+            return True
+    return False
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else list(argv)
     if args and args[0] == "audit":
@@ -91,6 +136,22 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] == "mcp":
         from .mcp_server import main as run_mcp
         return run_mcp()
+    if args and args[0] in ("upgrade", "buy", "pricing"):
+        return _run_upgrade_cmd(args[1:])
+
     bin_path = get_binary_path()
+    sub = args[0] if args else ""
+    is_paid_attempt = (
+        sub in PAID_SUBCOMMANDS
+        and "--no-armor" not in args
+        and "-h" not in args
+        and "--help" not in args
+    )
+    if is_paid_attempt and not _has_local_license():
+        proc = subprocess.run([str(bin_path), *args])
+        if proc.returncode != 0:
+            _print_paid_upgrade_banner()
+        return proc.returncode
+
     os.execv(str(bin_path), [str(bin_path), *args])
     return 0
