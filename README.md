@@ -1,109 +1,87 @@
-# PyKevlar (`pykevlar`)
+# PyKevlar — Python Obfuscator, Anti-Decompiler & Single-Binary Compiler
 
 <!-- mcp-name: io.github.pykevlar/pykevlar -->
 
-[![PyPI version](https://img.shields.io/pypi/v/pykevlar?color=111827&label=PyPI)](https://pypi.org/project/pykevlar/)
-[![Python 3.12–3.14](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14-1f2937)](https://pykevlar.com)
-[![Build Speed](https://img.shields.io/badge/Onefile_Build-0.72s_(28.8x_faster)-059669)](https://pykevlar.com/pyarmor-alternative)
-[![MCP Server](https://glama.ai/mcp/servers/pykevlar/pykevlar/badges/score.svg)](https://glama.ai/mcp/servers/pykevlar/pykevlar)
+**[Official Website](https://pykevlar.com/)** · **[GitHub & Action](https://github.com/pykevlar/pykevlar)** · **[Free Exposure Scanner](https://pykevlar.com/scanner)** · **[PyArmor Comparison & Benchmarks](https://pykevlar.com/pyarmor-alternative)** · **[Claude Code & MCP Server](https://pykevlar.com/agents)** · **[Production Docs](https://pykevlar.com/docs)**
 
-**PyKevlar** is a native **Rust compiler + CPython 3.12–3.14 `_PyObject_Vectorcall` C runtime vault** that compiles Python applications into standalone single-file executables **28.8× faster than PyInstaller** while sealing proprietary source code, trading strategies, and AI agent prompts against `pyinstxtractor`, `PyLingual`, `pycdc`, and LLM-assisted Ghidra decompilation (`GhidraMCP`).
+**PyKevlar** (`pykevlar`) is a 15-core parallel Rust + Native C Python release compiler, hardware-locked licensing engine, and anti-reverse-engineering suite for **Python 3.12–3.14**.
 
-- **Website & Docs:** [https://pykevlar.com](https://pykevlar.com)
-- **Browser Exposure Scanner (Free):** [https://pykevlar.com/scanner](https://pykevlar.com/scanner)
-- **PyArmor & PyInstaller Migration Matrix:** [https://pykevlar.com/pyarmor-alternative](https://pykevlar.com/pyarmor-alternative)
+Standard PyInstaller executables unpack in under five seconds using `pyinstxtractor` and neural decompilers like `PyLingual` or `pycdc`. PyKevlar replaces fragile two-step `PyArmor + PyInstaller` scripts with a **single native binary** that compiles **28.8× faster** (31.0s → **1.08s** cold build on 802 modules) with **zero runtime Python dependencies**.
 
 ---
 
-## Quickstart (30 Seconds)
+## Install
 
 ```bash
-pip install -U pykevlar
-
-# 1. Free 50ms exposure audit (scans .py ASTs, .spec files & Dockerfiles — zero key required):
-pykevlar audit .
-
-# 2. Free 0.72s standalone Rust single-file bundler (28.8x faster than PyInstaller):
-pykevlar build main.py --no-armor -F -O dist
-
-# 3. Pro / Team full 6-layer vault + native C transpilation + Anti-LLM stealth:
-pykevlar build main.py --protect app --mix-str --enable-bcc --anti-llm -F -O dist
+pip install pykevlar
+# or via uv:
+uv tool install pykevlar
 ```
 
----
-
-## Claude Code, Cursor & Windsurf MCP Server (`pykevlar-mcp`)
-
-`pip install pykevlar` includes a zero-dependency Model Context Protocol (`stdio`) server so AI coding agents can audit decompiler exposure and compile hardened binaries directly:
+Audit any Python repository for decompiler & prompt-leak exposure in 50ms, or connect directly to **Claude Code / Cursor / Codex** via the built-in MCP server:
 
 ```bash
+# Scan your codebase for pyinstxtractor / PyLingual / `strings` exposure:
+pykevlar audit .
+
+# Register the official PyKevlar MCP server in Claude Code:
 claude mcp add pykevlar -- pykevlar-mcp
 ```
 
-Or add to `.cursor/mcp.json` / `claude_desktop_config.json`:
+---
 
-```json
-{
-  "mcpServers": {
-    "pykevlar": {
-      "command": "pykevlar-mcp",
-      "args": []
-    }
-  }
-}
+## How PyKevlar Stops Modern Python Reverse Engineering
+
+| Reverse-Engineering Tool / Attack Vector | Plain PyInstaller | PyKevlar (Pro & Team) |
+|---|---|---|
+| **`pyinstxtractor` / `binwalk` archive extraction** | Extracts all `.pyc` files in ~2s | **Blocked** — `SPZ2` stream-encrypted container eliminates `MEI` & `zlib` magic headers |
+| **`PyLingual` / `pycdc` / `uncompyle6` bytecode decompilers** | Recovers ~99% readable `.py` source | **Blocked** — per-function ChaCha20-Poly1305 Vectorcall Vaults; zero plaintext bytecode at rest |
+| **`GhidraMCP` / `REA` / `IDA` autonomous LLM agents** | Summarizes symbols & C control flow | **Defeated** — `--anti-llm` CREAM AST identifier stripping, 64-bit MBA predicates & crypto honey-keys |
+| **`Frida` / `sys.settrace` / Python 3.12+ PEP 669 `sys.monitoring`** | Dumps decrypted frames at runtime | **Blocked** — C-level vectorcall dispatch & active PEP 669 / debugger / `LD_PRELOAD` traps |
+| **Unlicensed server copying & expired on-prem trials** | Unlimited copy-paste execution | **Enforced** — 198-byte ChaCha20-Poly1305 `pyarmor.rkey` bound to hardware UUID & UTC expiry |
+
+---
+
+## Quickstart Commands
+
+### 1. Free Standalone Bundler (`Basic — $0`)
+Use PyKevlar as an ultra-fast single-binary replacement for `PyInstaller` (plain packaging without code obfuscation):
+
+```bash
+pykevlar build main.py --no-armor -F -O dist
 ```
 
-### Exposed MCP Tools
-| Tool | Tier | Description |
-| :--- | :--- | :--- |
-| `audit_python_exposure` | **Free** | Scans a Python directory in ~50ms for `pyinstxtractor` / `PyLingual` bytecode & prompt exposure. |
-| `bundle_python_free` | **Free** | Compiles a standalone `--no-armor` single-file binary in ~0.72s. |
-| `check_license_and_machine_id` | **Free** | Inspects hardware fingerprint (`pykevlar hdinfo`) and active offline Ed25519 lease status. |
-| `build_protected_release` | **Pro / Team** | Compiles ChaCha20-Poly1305 encrypted, native-C (`--enable-bcc`), Anti-LLM (`--anti-llm`) binaries (plus Mac→Linux cross-compilation on Team). |
+### 2. Full Anti-Reverse-Engineering + Native C Compilation (`Pro — $39/yr` · `Team — $79/yr`)
+Activate your multi-device subscription key once (works offline on flights & air-gapped networks via Ed25519 signatures):
 
----
+```bash
+pykevlar register "PKA1-..."
 
-## GitHub Actions CI Usage (`uses: pykevlar/pykevlar@v2`)
+# Seal Python modules inside ChaCha20 vaults + transpile hot functions to stripped C + Anti-LLM stealth:
+pykevlar build main.py \
+  --protect apps \
+  --enable-bcc \
+  --anti-llm \
+  --outer \
+  -F -O dist
 
-Zero license daemons, zero `/dev/disk` container hacks, and zero hourly CI rate limits — pass a single stateless `PYKEVLAR_LICENSE` secret:
+# Mint a per-customer hardware-bound, 365-day runtime key in 6ms (zero binary rebuilds):
+pykevlar key -O dist -b spa-dev-a7256ca34bcac081 -e +365d
+```
 
-```yaml
-name: Build Protected Release
-on: [push]
+### 3. Zero-Docker macOS → Linux Cross-Compilation (`Team — $79/yr`)
+Compile production `linux-x86_64` or `linux-arm64` ELF64 single binaries directly from an Apple Silicon MacBook:
 
-jobs:
-  release:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pykevlar/pykevlar@v2
-        env:
-          PYKEVLAR_LICENSE: ${{ secrets.PYKEVLAR_LICENSE }}
-        with:
-          entry: src/main.py
-          protect: src
-          args: --enable-bcc --mix-str --anti-llm -F -O dist
+```bash
+pykevlar build main.py --target linux-x86_64 --enable-bcc --anti-llm -F -O dist-linux
 ```
 
 ---
 
-## Benchmark Summary (802 Modules, Python 3.12)
+## Plans & Licensing
 
-| Metric | PyInstaller 6.x | Legacy Obfuscator + Bundler | **PyKevlar 2.0** |
-| :--- | :--- | :--- | :--- |
-| **Plain Single-Binary Build** | 20.73s | — | **0.72s (28.8× faster)** |
-| **Encrypted + Native C Vault Build** | Removed (`--key` dropped) | 26.40s | **1.08s** |
-| **Runtime Hot-Loop Overhead** | 1.00× | 1.37× (+37% slower) | **1.00× (Zero overhead)** |
-| **Recovered `.pyc` Headers (`pyinstxtractor`)** | 100% exposed | Version-dependent | **0 (`SPZ2` + C Vectorcall Vault)** |
+- **Basic ($0 Free)**: Unprotected standalone binary bundling (`--no-armor`), `audit`, `pykevlar-mcp`, `bench`, `hdinfo`, `cache`, `verify`. *(All anti-reverse-engineering & code obfuscation features require an active Pro or Team subscription.)*
+- **Pro ($39/yr — $29.25/yr Year 1 w/ code `LAUNCH25`)**: Full 7-layer anti-reverse-engineering, ChaCha20 vaults, `--enable-bcc` C transpiler, `--anti-llm`, customer `--outer` hardware/expiry `rkey` licensing, and **3 developer build devices** (14-day compatibility money-back guarantee).
+- **Team ($79/yr — $59.25/yr Year 1 w/ code `LAUNCH25`)**: Everything in Pro + **25 build devices**, unlimited CI/CD & Docker runners (`PYKEVLAR_LICENSE` + `uses: pykevlar/pykevlar@v2`), zero-Docker macOS → Linux cross-compilation, and 15-core Next.js chunk obfuscation (`pykevlar frontend`).
 
-Reproduce build-speed and audit timings on your own machine with [`benchmarks/reproduce_bench.py`](benchmarks/reproduce_bench.py).
-
----
-
-## Editions & Licensing
-
-- **Basic (`$0` Free Forever):** `--no-armor` standalone bundler, `pykevlar audit`, `pykevlar bench`, `pykevlar hdinfo`, and `pykevlar-mcp` — no account or key required.
-- **Pro (`$39/yr` — `$29.25/yr` Year 1 with code `LAUNCH25`):** Full 6-layer obfuscation, ChaCha20 Vectorcall Vault, Native C BCC (`--enable-bcc`), `--anti-llm`, `--mix-str`, 6ms hardware-bound `rkey` licensing, 3 developer workstations.
-- **Team (`$79/yr` — `$59.25/yr` Year 1 with code `LAUNCH25`):** Everything in Pro + **unlimited GitHub Actions / GitLab / Docker CI builds** (`PYKEVLAR_LICENSE`), **zero-Docker macOS → Linux (`x86_64` / `arm64`) cross-compilation**, and 25 seats.
-
-All paid plans include a **14-day compatibility money-back guarantee**: [https://pykevlar.com/#pricing](https://pykevlar.com/#pricing)
+Learn more and get started at **[https://pykevlar.com](https://pykevlar.com/)**.

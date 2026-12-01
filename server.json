@@ -8,12 +8,12 @@
     "url": "https://github.com/pykevlar/pykevlar",
     "source": "github"
   },
-  "version": "2.0.5",
+  "version": "2.0.6",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "pykevlar",
-      "version": "2.0.5",
+      "version": "2.0.6",
       "transport": {
         "type": "stdio"
       },

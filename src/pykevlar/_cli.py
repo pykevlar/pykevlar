@@ -6,6 +6,7 @@ import hashlib
 import io
 import os
 import platform
+import shutil
 import stat
 import subprocess
 import sys
@@ -14,7 +15,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-VERSION = "2.0.5"
+VERSION = "2.0.6"
 RELEASE_BASE = os.environ.get("PYKEVLAR_RELEASE_CDN", "https://releases.pykevlar.com/latest")
 PAID_SUBCOMMANDS = {"build", "gen", "key", "frontend"}
 
@@ -109,11 +110,32 @@ def _run_upgrade_cmd(rest: list[str]) -> int:
     print("After checkout, activate your workstation in one command:")
     print('  $ pykevlar register "PKA1-..."\n')
     try:
-        if sys.platform == "darwin" or os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
+        if sys.platform in ("darwin", "win32") or os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
             webbrowser.open(url)
     except Exception:
         pass
     return 0
+
+
+def _handle_windows_cli(args: list[str]) -> int:
+    sub = args[0] if args else ""
+    if sub in ("-V", "--version", "version"):
+        print(f"pykevlar {VERSION} (Windows host · native audit/MCP + WSL2/Docker compiler)")
+        return 0
+    if os.environ.get("PYKEVLAR_AUTO_WSL") == "1" and shutil.which("wsl"):
+        return subprocess.call(["wsl", "pykevlar", *args])
+    sys.stderr.write(
+        f"\n  PyKevlar v{VERSION} on Windows\n"
+        "  =============================\n"
+        "  1. Audit this repo natively on Windows right now (50ms, $0 free):\n"
+        "       pykevlar audit .\n\n"
+        "  2. Compile & armor standalone Linux / Docker binaries from PowerShell:\n"
+        '       wsl -e bash -lc "python3 -m pip install -U pykevlar && pykevlar build main.py -F"\n'
+        '       docker run --rm -v "${PWD}:/app" -w /app python:3.12-slim bash -lc "pip install -q pykevlar && pykevlar build main.py -F"\n\n'
+        "  3. Unlock ChaCha20 Vault + C BCC + Anti-LLM Stealth (25% off w/ LAUNCH25):\n"
+        "       pykevlar upgrade monthly   # Starter $6.75 Mo 1 ($9/mo) · Pro $29.25/yr · Team $59.25/yr\n\n"
+    )
+    return 0 if sub in ("", "-h", "--help", "help") else 2
 
 
 def _has_local_license() -> bool:
@@ -140,6 +162,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_mcp()
     if args and args[0] in ("upgrade", "buy", "pricing"):
         return _run_upgrade_cmd(args[1:])
+    if sys.platform == "win32":
+        return _handle_windows_cli(args)
 
     bin_path = get_binary_path()
     sub = args[0] if args else ""
