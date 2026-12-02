@@ -4,7 +4,7 @@
 
 **[Official Website](https://pykevlar.com/)** · **[GitHub & Action](https://github.com/pykevlar/pykevlar)** · **[Free Exposure Scanner](https://pykevlar.com/scanner)** · **[PyArmor Comparison & Benchmarks](https://pykevlar.com/pyarmor-alternative)** · **[Claude Code & MCP Server](https://pykevlar.com/agents)** · **[Production Docs](https://pykevlar.com/docs)**
 
-**PyKevlar** (`pykevlar`) is a 15-core parallel Rust + Native C Python release compiler, hardware-locked licensing engine, and anti-reverse-engineering suite for **Python 3.12–3.14**.
+**PyKevlar** (`pykevlar`) is a 15-core parallel Rust + Native C Python release compiler, hardware-locked licensing engine, and anti-reverse-engineering suite for **Python 3.10–3.14**.
 
 Standard PyInstaller executables unpack in under five seconds using `pyinstxtractor` and neural decompilers like `PyLingual` or `pycdc`. PyKevlar replaces fragile two-step `PyArmor + PyInstaller` scripts with a **single native binary** that compiles **28.8× faster** (31.0s → **1.08s** cold build on 802 modules) with **zero runtime Python dependencies**.
 

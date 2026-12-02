@@ -15,7 +15,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-VERSION = "2.0.6"
+VERSION = "2.1.0"
 RELEASE_BASE = os.environ.get("PYKEVLAR_RELEASE_CDN", "https://releases.pykevlar.com/latest")
 PAID_SUBCOMMANDS = {"build", "gen", "key", "frontend"}
 
