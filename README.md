@@ -44,15 +44,19 @@ claude mcp add pykevlar -- pykevlar-mcp
 
 ## Quickstart Commands
 
-### 1. Free Standalone Bundler (`Basic — $0`)
-Use PyKevlar as an ultra-fast single-binary replacement for `PyInstaller` (plain packaging without code obfuscation):
+### 1. Instant 1-File Evaluation OR Free 48-Hour Full-Repo Pro Key (`$0` — No Card Required)
+Test ChaCha20 + `SPZ2` vault protection on a single file (`<= 6 KB`, 24h evaluation binary) immediately, or request a **Free 48-Hour Full Pro Key** to compile your entire repository:
 
 ```bash
-pykevlar build main.py --no-armor -F -O dist
+# Quick 1-file evaluation build (verify pyinstxtractor fails in 5 seconds):
+pykevlar build hello.py -F -O dist
+
+# Or email yourself an instant 48-Hour Full Pro Key (PKA1-...) for multi-file repos:
+pykevlar trial you@company.com
 ```
 
-### 2. Full Anti-Reverse-Engineering + Native C Compilation (`Pro — $39/yr` · `Team — $79/yr`)
-Activate your multi-device subscription key once (works offline on flights & air-gapped networks via Ed25519 signatures):
+### 2. Full Anti-Reverse-Engineering + Native C Compilation (`Founding Pro Lifetime — $19 Once` · `Team+CI Lifetime — $49 Once`)
+Activate your permanent offline Ed25519 license key once (works 100% offline on flights, air-gapped networks & CI via Ed25519 signatures):
 
 ```bash
 pykevlar register "PKA1-..."
@@ -69,7 +73,7 @@ pykevlar build main.py \
 pykevlar key -O dist -b spa-dev-a7256ca34bcac081 -e +365d
 ```
 
-### 3. Zero-Docker macOS → Linux Cross-Compilation (`Team — $79/yr`)
+### 3. Zero-Docker macOS → Linux Cross-Compilation (`Team+CI Lifetime — $49 Once`)
 Compile production `linux-x86_64` or `linux-arm64` ELF64 single binaries directly from an Apple Silicon MacBook:
 
 ```bash
@@ -78,10 +82,10 @@ pykevlar build main.py --target linux-x86_64 --enable-bcc --anti-llm -F -O dist-
 
 ---
 
-## Plans & Licensing
+## Plans & Founding Engineer Lifetime Deals (No Subscription!)
 
-- **Basic ($0 Free)**: Unprotected standalone binary bundling (`--no-armor`), `audit`, `pykevlar-mcp`, `bench`, `hdinfo`, `cache`, `verify`. *(All anti-reverse-engineering & code obfuscation features require an active Pro or Team subscription.)*
-- **Pro ($39/yr — $29.25/yr Year 1 w/ code `LAUNCH25`)**: Full 7-layer anti-reverse-engineering, ChaCha20 vaults, `--enable-bcc` C transpiler, `--anti-llm`, customer `--outer` hardware/expiry `rkey` licensing, and **3 developer build devices** (14-day compatibility money-back guarantee).
-- **Team ($79/yr — $59.25/yr Year 1 w/ code `LAUNCH25`)**: Everything in Pro + **25 build devices**, unlimited CI/CD & Docker runners (`PYKEVLAR_LICENSE` + `uses: pykevlar/pykevlar@v2`), zero-Docker macOS → Linux cross-compilation, and 15-core Next.js chunk obfuscation (`pykevlar frontend`).
+- **Free Eval (`$0`)**: 1-file `<= 6 KB` evaluation armor (24h expiry), **Free 48-Hour Full Pro Key** (`pykevlar trial you@company.com`), plain bundler (`--no-armor`), `audit`, and `pykevlar-mcp`.
+- **[Founding Pro Lifetime — `$19` One-Time](https://pykevlar.com/buy/lifetime?src=pypi_readme)** *(First 25 Founding Engineers — reg. `$39/yr`, vs. `$89` PyArmor Pro)*: **Pay once, own forever (zero recurring subscription!)** · **3 developer workstations**, permanent offline Ed25519 key, ChaCha20 vaults, `--enable-bcc` C transpiler, `--anti-llm`, and customer `--outer` hardware/expiry `rkey` licensing.
+- **[Founding Team + CI/CD Lifetime — `$49` One-Time](https://pykevlar.com/buy/team-lifetime?src=pypi_readme)** *(reg. `$79/yr`, vs. `$158` PyArmor Group)*: **Pay once, own forever** · Everything in Pro + **25 workstations**, **unlimited GitHub Actions / GitLab / Docker CI runners** (`PYKEVLAR_LICENSE` + `uses: pykevlar/pykevlar@v2`), zero-Docker macOS → Linux cross-compilation, and 15-core Next.js chunk obfuscation (`pykevlar frontend`).
 
-Learn more and get started at **[https://pykevlar.com](https://pykevlar.com/)**.
+Try the live browser encrypt-and-disassemble sandbox at **[https://pykevlar.com](https://pykevlar.com/)**.
