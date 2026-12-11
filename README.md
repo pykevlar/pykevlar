@@ -4,13 +4,14 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/pykevlar?color=4F46E5&label=PyPI)](https://pypi.org/project/pykevlar/)
 [![PyPI Downloads](https://img.shields.io/pypi/dm/pykevlar?color=10B981&label=Downloads)](https://pypi.org/project/pykevlar/)
-[![Python 3.10-3.14](https://img.shields.io/badge/Python-3.10%20--%203.14-blue.svg)](https://pykevlar.com/docs)
+[![Python 3.10-3.14](https://img.shields.io/badge/Python-3.10%20--%203.14-blue.svg)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows_.exe_|_macOS_|_Linux-10B981.svg)](https://pypi.org/project/pykevlar/)](https://pykevlar.com/docs)
 [![Live 4ms Sandbox](https://img.shields.io/badge/Live_Decompiler_Sandbox-4ms_Proof-111827.svg)](https://pykevlar.com/#playground)
 [![vs. PyArmor 9](https://img.shields.io/badge/vs._PyArmor_9-28.8x_Faster-4F46E5.svg)](https://pykevlar.com/pyarmor-alternative)
 
 **[Official Website](https://pykevlar.com/)** · **[Live 4ms Decompiler Sandbox](https://pykevlar.com/#playground)** · **[PyArmor 9 Comparison](https://pykevlar.com/pyarmor-alternative)** · **[Free Exposure Scanner](https://pykevlar.com/scanner)** · **[Claude Code & MCP Server](https://pykevlar.com/agents)** · **[Production Docs](https://pykevlar.com/docs)**
 
-**PyKevlar** (`pykevlar`) is a 15-core parallel **Rust + Native C** Python release compiler, hardware-locked licensing engine, and anti-reverse-engineering suite for **Python 3.10–3.14**.
+**PyKevlar** (`pykevlar`) is a 15-core parallel **Rust + Native C** Python release compiler, hardware-locked licensing engine, and anti-reverse-engineering suite for **Python 3.10–3.14** on **Windows (`.exe`), macOS, and Linux**.
 
 Since PyInstaller 6 removed `--key`, standard executables unpack in under 5 seconds using `pyinstxtractor` + `PyLingual`. PyKevlar replaces fragile two-step `PyArmor + PyInstaller` scripts with a **single native binary** that compiles **28.8× faster** (`31.0s` → **`1.08s`** cold build on 802 modules) with **zero runtime Python dependencies** and **100% offline Ed25519 licensing**.
 
