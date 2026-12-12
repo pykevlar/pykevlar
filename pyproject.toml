@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pykevlar"
-version = "2.1.0"
+version = "2.3.1"
 description = "28.8x faster Python obfuscator, Anti-LLM/anti-decompiler shield (stops pyinstxtractor, PyLingual, pycdc, GhidraMCP & Frida), MCP server for Claude Code/Cursor, hardware licenser, and single-binary compiler."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -38,6 +38,7 @@ classifiers = [
   "Environment :: Console",
   "Intended Audience :: Developers",
   "Operating System :: MacOS :: MacOS X",
+  "Operating System :: Microsoft :: Windows",
   "Operating System :: POSIX :: Linux",
   "Programming Language :: C",
   "Programming Language :: Python :: 3",

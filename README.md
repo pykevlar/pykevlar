@@ -62,6 +62,29 @@ uv tool install pykevlar
    claude mcp add pykevlar -- pykevlar-mcp
    ```
 
+
+---
+
+## Built-in MCP Server (`src/pykevlar/mcp_server.py`)
+
+This repository implements a zero-dependency **Model Context Protocol (MCP)** stdio JSON-RPC 2.0 server in [`src/pykevlar/mcp_server.py`](src/pykevlar/mcp_server.py) backed by our local AST/bytecode exposure auditor in [`src/pykevlar/auditor.py`](src/pykevlar/auditor.py).
+
+### Exposed MCP Tools
+- **`audit_python_exposure`**: Scans any local Python directory or `.py` file (`<= 50ms`) for plaintext `pyinstxtractor`/`PyLingual` exposure, hardcoded system prompts, API credentials, and proprietary numeric formulas, returning a structured risk score (`0–100`) and remediation flags.
+- **`build_armored_binary`**: Wraps `pykevlar build` to compile sealed single-file executables (`-F`) or directories (`-D`) across Windows (`.exe`), macOS, and Linux (`--enable-bcc`, `--anti-llm`, `--outer`).
+- **`verify_binary_protection`**: Runs `pykevlar verify` against compiled output to confirm zero leaked `.py` source files or exposed `MEI` archive headers.
+- **`check_license_status`**: Inspects active offline Ed25519 license tier, workstation status, and hardware fingerprint (`hdinfo`).
+
+### Run Directly From Source or Docker
+```bash
+# Via Claude Code / Cursor / Codex:
+claude mcp add pykevlar -- pykevlar-mcp
+# Or run the stdio MCP server directly from this repo:
+PYTHONPATH=src python -m pykevlar.mcp_server
+# Or build & run the included Dockerfile:
+docker build -t pykevlar-mcp . && docker run -i --rm pykevlar-mcp
+```
+
 ---
 
 ## How PyKevlar Stops Modern Python Reverse Engineering
