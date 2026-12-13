@@ -4,12 +4,12 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/pykevlar?color=4F46E5&label=PyPI)](https://pypi.org/project/pykevlar/)
 [![PyPI Downloads](https://img.shields.io/pypi/dm/pykevlar?color=10B981&label=Downloads)](https://pypi.org/project/pykevlar/)
-[![Python 3.10-3.14](https://img.shields.io/badge/Python-3.10%20--%203.14-blue.svg)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows_.exe_|_macOS_|_Linux-10B981.svg)](https://pypi.org/project/pykevlar/)](https://pykevlar.com/docs)
-[![Live 4ms Sandbox](https://img.shields.io/badge/Live_Decompiler_Sandbox-4ms_Proof-111827.svg)](https://pykevlar.com/#playground)
+[![Python 3.10-3.14](https://img.shields.io/badge/Python-3.10%20--%203.14-blue.svg)](https://pykevlar.com/docs)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows_.exe_%7C_macOS_%7C_Linux-10B981.svg)](https://pypi.org/project/pykevlar/)
+[![Download Proof Binary](https://img.shields.io/badge/Inspect_Compiled_Binary-0_Leaks-111827.svg)](https://pykevlar.com/proof)
 [![vs. PyArmor 9](https://img.shields.io/badge/vs._PyArmor_9-28.8x_Faster-4F46E5.svg)](https://pykevlar.com/pyarmor-alternative)
 
-**[Official Website](https://pykevlar.com/)** · **[Live 4ms Decompiler Sandbox](https://pykevlar.com/#playground)** · **[PyArmor 9 Comparison](https://pykevlar.com/pyarmor-alternative)** · **[Free Exposure Scanner](https://pykevlar.com/scanner)** · **[Claude Code & MCP Server](https://pykevlar.com/agents)** · **[Production Docs](https://pykevlar.com/docs)**
+**[Official Website](https://pykevlar.com/)** · **[Download Proof Binary](https://pykevlar.com/proof)** · **[Live 4ms Sandbox](https://pykevlar.com/#playground)** · **[vs. PyArmor 9](https://pykevlar.com/pyarmor-alternative)** · **[Claude Code & MCP](https://pykevlar.com/agents)** · **[Docs](https://pykevlar.com/docs)**
 
 **PyKevlar** (`pykevlar`) is a 15-core parallel **Rust + Native C** Python release compiler, hardware-locked licensing engine, and anti-reverse-engineering suite for **Python 3.10–3.14** on **Windows (`.exe`), macOS, and Linux**.
 
@@ -33,7 +33,9 @@ $ strings dist/app | grep -i "secret_formula"
 (0 matches — ChaCha20-Poly1305 per-function Vectorcall Vaults + co_consts == (None,))
 ```
 
-> **Try it in your browser right now (zero install, 4ms):** Paste any Python function into **[pykevlar.com/#playground](https://pykevlar.com/#playground)** and inspect raw bytecode vs. PyKevlar's ChaCha20 vault stub live.
+> **Verify before installing:**
+> - **Inspect a real compiled binary (`Linux x86_64` & `macOS arm64`)**: Download from **[pykevlar.com/proof](https://pykevlar.com/proof)** alongside the exact source file and run `./verify.sh` (`0` leaked secrets, `0` PyInstaller `MEI` headers).
+> - **Test in your browser (4ms, zero install)**: Paste any Python function into **[pykevlar.com/#playground](https://pykevlar.com/#playground)** to compare raw `.pyc` bytecode vs. PyKevlar's ChaCha20 vault stub live.
 
 ---
 
@@ -54,7 +56,7 @@ uv tool install pykevlar
    # Test ChaCha20 + SPZ2 single-file armor immediately (<= 6 KB, 24h eval binary):
    pykevlar build hello.py -F -O dist
 
-   # Or generate an instant Free 48-Hour Full Pro Key for your entire multi-file repo:
+   # Or generate & auto-activate an instant Free 48-Hour Full Pro Key for your entire repo (v2.3.1+):
    pykevlar trial you@company.com
    ```
 3. **Connect Official MCP Server to Claude Code / Cursor / Codex**:
