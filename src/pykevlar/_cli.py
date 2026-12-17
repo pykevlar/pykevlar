@@ -1,4 +1,4 @@
-"""Native binary locator, 48h trial requester, and sdist fallback fetcher for `pykevlar`."""
+"""Native binary locator, zero-email 48h trial activator, and sdist fallback fetcher for `pykevlar`."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import io
 import json
 import os
 import platform
-import shutil
 import stat
 import subprocess
 import sys
@@ -17,7 +16,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-VERSION = "2.3.1"
+VERSION = "2.3.2"
 RELEASE_BASE = os.environ.get("PYKEVLAR_RELEASE_CDN", "https://releases.pykevlar.com/latest")
 PAID_SUBCOMMANDS = {"build", "gen", "key", "frontend"}
 
@@ -102,23 +101,24 @@ def _print_paid_upgrade_banner() -> None:
         "\n"
         "  Unlock Full-Repo Compilation & Permanent Binaries (No Subscription!):\n"
         "  ---------------------------------------------------------------------\n"
-        "  * Free 48h Full Pro Key ($0, no card)      : pykevlar trial you@company.com\n"
-        "  * Founding Pro Lifetime ($19 ONCE · 3 dev) : https://pykevlar.com/buy/lifetime?src=cli_gate\n"
-        "  * Team + CI Lifetime    ($49 ONCE · 25+CI) : https://pykevlar.com/buy/team-lifetime?src=cli_gate\n"
-        "  * Open $19 Lifetime checkout in browser    : pykevlar upgrade\n"
-        "  (First 25 Founding Engineers · Permanent offline Ed25519 key · 14-day refund guarantee)\n\n"
+        "  * Free 48h Full Pro Key ($0, no email/card) : pykevlar trial\n"
+        "  * Founding Pro Lifetime ($19 ONCE · 3 dev)  : https://pykevlar.com/buy/lifetime?src=cli_gate\n"
+        "  * Team + CI Lifetime    ($49 ONCE · 25+CI)  : https://pykevlar.com/buy/team-lifetime?src=cli_gate\n"
+        "  * Open $19 Lifetime checkout in browser     : pykevlar upgrade\n"
+        "  (Batch #1 Founding Offer · Permanent offline Ed25519 key · 14-day refund guarantee)\n\n"
     )
 
 
 def _run_trial_cmd(rest: list[str]) -> int:
-    email = (rest[0] if rest else "").strip()
-    if not email or "@" not in email or email in ("-h", "--help"):
-        print("\nUsage: pykevlar trial <you@company.com>")
-        print("  Emails an instant 48-hour Full Pro offline key (PKA1-...) so you can")
-        print("  compile and test your entire repository before paying.\n")
-        return 0 if email in ("-h", "--help") else 2
+    arg = (rest[0] if rest else "").strip()
+    if arg in ("-h", "--help"):
+        print("\nUsage: pykevlar trial [optional-email@company.com]")
+        print("  Issues and auto-activates an instant 48-hour Full Pro offline key (PKA1-...)")
+        print("  with zero email or credit card required so you can benchmark your full repo.\n")
+        return 0
 
-    payload = json.dumps({"email": email, "src": "cli_trial"}).encode("utf-8")
+    email = arg if "@" in arg else ""
+    payload = json.dumps({"email": email, "src": "cli_trial_anon" if not email else "cli_trial"}).encode("utf-8")
     req = urllib.request.Request(
         "https://pykevlar.com/api/trial/request",
         data=payload,
@@ -150,27 +150,29 @@ def _run_trial_cmd(rest: list[str]) -> int:
             print("  Activating this workstation automatically...")
             reg = subprocess.run([str(bin_path), "register", code])
             if reg.returncode == 0:
-                print("\n✓ Ready! Compile & protect your full repo right now:")
-                print("  pykevlar build main.py --protect app --enable-bcc --anti-llm -F -O dist\n")
+                print("\n✓ 48h Full Pro Eval active! Compile & protect your full repo right now:")
+                print("  pykevlar build main.py --protect app --enable-bcc --anti-llm -F -O dist")
+                print("  (Ready to own forever? $19 Pro Lifetime: `pykevlar upgrade` | $49 Team+CI: `pykevlar upgrade team`)\n")
                 return 0
         except Exception as exc:
             sys.stderr.write(f"  (Auto-activate note: {exc})\n")
         print(f'  Run: pykevlar register "{code}"')
-    else:
-        print("  1. Copy the PKA1-... activation code from your email")
-        print('  2. Run: pykevlar register "PKA1-..."')
     print("  Then build: pykevlar build main.py --protect app --enable-bcc --anti-llm -F -O dist\n")
     return 0
 
 
-def _run_upgrade_cmd(rest: list[str]) -> int:
+def _run_upgrade_cmd(rest: list[str], src: str = "cli_upgrade") -> int:
     arg = rest[0].lower() if rest else "lifetime"
     tier = "team-lifetime" if "team" in arg else ("monthly" if arg == "monthly" else "lifetime")
-    url = f"https://pykevlar.com/buy/{tier}?src=cli_upgrade"
-    label = "Team+CI Lifetime ($49 One-Time)" if tier == "team-lifetime" else ("Starter Monthly ($6.75/mo)" if tier == "monthly" else "Founding Pro Lifetime ($19 One-Time)")
+    url = f"https://pykevlar.com/buy/{tier}?src={src}"
+    label = (
+        "Team+CI Lifetime ($49 One-Time · 25 seats + Unlimited CI)"
+        if tier == "team-lifetime"
+        else ("Starter Monthly ($6.75/mo)" if tier == "monthly" else "Founding Pro Lifetime ($19 One-Time · 3 seats)")
+    )
     print(f"\nPyKevlar {label} — No Recurring Subscription:")
     print(f"  -> {url}\n")
-    print("After checkout, activate your workstation in one command:")
+    print("After Stripe checkout (OceanEdge Cloud LLC · PYKEVLAR LIFETIME), activate in one command:")
     print('  $ pykevlar register "PKA1-..."\n')
     try:
         if sys.platform in ("darwin", "win32") or os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
@@ -178,29 +180,6 @@ def _run_upgrade_cmd(rest: list[str]) -> int:
     except Exception:
         pass
     return 0
-
-
-def _handle_windows_cli(args: list[str]) -> int:
-    sub = args[0] if args else ""
-    if sub in ("-V", "--version", "version"):
-        print(f"pykevlar {VERSION} (Windows host · native audit/MCP + WSL2/Docker compiler)")
-        return 0
-    if os.environ.get("PYKEVLAR_AUTO_WSL") == "1" and shutil.which("wsl"):
-        return subprocess.call(["wsl", "pykevlar", *args])
-    sys.stderr.write(
-        f"\n  PyKevlar v{VERSION} on Windows\n"
-        "  =============================\n"
-        "  1. Audit this repo natively on Windows right now (50ms, $0 free):\n"
-        "       pykevlar audit .\n\n"
-        "  2. Request a Free 48-Hour Full Pro Key (no card required):\n"
-        "       pykevlar trial you@company.com\n\n"
-        "  3. Compile & armor standalone Linux / Docker binaries from PowerShell:\n"
-        '       wsl -e bash -lc "python3 -m pip install -U pykevlar && pykevlar build main.py -F"\n'
-        '       docker run --rm -v "${PWD}:/app" -w /app python:3.12-slim bash -lc "pip install -q pykevlar && pykevlar build main.py -F"\n\n'
-        "  4. Lock in Founding Pro Lifetime ($19 ONCE — no subscription!):\n"
-        "       pykevlar upgrade\n\n"
-    )
-    return 0 if sub in ("", "-h", "--help", "help") else 2
 
 
 def _has_local_license() -> bool:
@@ -215,6 +194,12 @@ def _has_local_license() -> bool:
         if candidate.is_file():
             return True
     return False
+
+
+def _is_interactive_dev_terminal() -> bool:
+    if os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS") or os.environ.get("GITLAB_CI"):
+        return False
+    return bool(sys.stdin.isatty() and sys.stderr.isatty())
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -241,8 +226,33 @@ def main(argv: list[str] | None = None) -> int:
     if is_paid_attempt and not _has_local_license():
         proc = subprocess.run([str(bin_path), *args])
         if proc.returncode != 0:
+            if _is_interactive_dev_terminal():
+                sys.stderr.write(
+                    "\n⚡ Activate a Free 48-Hour Full Pro Key now (no email/card) and finish this build? "
+                    "[Y/n/u=$19 Pro / t=$49 Team]: "
+                )
+                sys.stderr.flush()
+                try:
+                    choice = sys.stdin.readline().strip().lower()
+                except Exception:
+                    choice = "n"
+                if choice in ("", "y", "yes"):
+                    if _run_trial_cmd([]) == 0:
+                        retry = subprocess.run([str(bin_path), *args])
+                        if retry.returncode == 0:
+                            sys.stderr.write(
+                                "\n★ Build sealed on 48h Pro Eval! Lock in permanent builds (Batch #1 · no subscription):\n"
+                                "  $19 Pro Lifetime (once): `pykevlar upgrade`  |  $49 Team+CI Lifetime (once): `pykevlar upgrade team`\n\n"
+                            )
+                        return retry.returncode
+                elif choice in ("u", "pro"):
+                    return _run_upgrade_cmd(["lifetime"], src="cli_prompt_pro")
+                elif choice in ("t", "team"):
+                    return _run_upgrade_cmd(["team"], src="cli_prompt_team")
             _print_paid_upgrade_banner()
         return proc.returncode
 
+    if os.name == "nt":
+        return subprocess.call([str(bin_path), *args])
     os.execv(str(bin_path), [str(bin_path), *args])
     return 0
